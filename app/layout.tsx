@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import PwaRegister from "./pwa-register";
 import "./globals.css";
+import "./liquid-glass.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tools.justinl.in"),

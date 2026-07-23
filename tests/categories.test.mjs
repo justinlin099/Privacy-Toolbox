@@ -10,3 +10,14 @@ test("hub declares every independent production domain", () => {
 test("GitHub Pages custom domain matches the hub", () => {
   assert.equal(readFileSync(new URL("../public/CNAME", import.meta.url), "utf8").trim(), "tools.justinl.in");
 });
+
+test("localized legal pages are noindex and excluded from the sitemap", () => {
+  for (const path of ["../app/privacy/page.tsx", "../app/terms/page.tsx", "../app/en/privacy/page.tsx", "../app/en/terms/page.tsx"]) {
+    const source = readFileSync(new URL(path, import.meta.url), "utf8");
+    assert.match(source, /robots:\s*\{\s*index: false, follow: true\s*\}/);
+    assert.match(source, /"zh-Hant"/);
+    assert.match(source, /\ben\s*:/);
+  }
+  const sitemap = readFileSync(new URL("../app/sitemap.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(sitemap, /["'`]\/?(?:privacy|terms)\/?["'`]/);
+});
