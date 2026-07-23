@@ -25,28 +25,9 @@ Each product is an independent static GitHub Pages project. This keeps JavaScrip
 
 - A route is excluded from the sitemap and marked `noindex` until its processor and output tests are complete.
 - A production tool receives unique localized metadata, an instructional article, structured data, canonical URLs, and tested examples.
-- Legal pages are public and indexable but never initialize advertising.
+- Privacy and terms pages are public, marked `noindex,follow`, omitted from sitemaps, and never initialize advertising.
 - Cross-project links point to the production subdomains rather than coupling build artifacts.
 
-## Roadmap
+## Release status
 
-### Phase 1
-
-- Maintain and extend the existing PDF suite.
-- Release Image Compressor and Image Converter.
-- Release JSON Formatter and Base64 tools.
-- Release QR Code Generator.
-
-### Phase 2
-
-- PDF OCR and organizer improvements.
-- Advanced watermarking.
-- Browser-side image background removal and upscaling with licensed, self-hosted models.
-- Text Tools production release.
-
-### Phase 3
-
-- FFmpeg.wasm video and audio workflows.
-- DOCX, PPT, and XLS conversion or preview workflows.
-- PDF compare, form, signature, and barcode insertion tools.
-- Additional AI tools only after model licensing and mobile memory budgets are documented.
+All seven product categories and the hub are implemented as independent repositories. Each repository has a static export, automated tests, type checking, linting, dependency auditing, a GitHub Pages workflow, and a production `CNAME`. DNS and HTTPS readiness are tracked in [DEPLOYMENT.md](./DEPLOYMENT.md).
